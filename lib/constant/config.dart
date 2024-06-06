@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+
+class ConnectionConfig {
+  static const String baseUrl = "192.168.0.117";
+  static const String port = "8000";
+  static const String mediaUrl = "$baseUrl:$port/media/";
+  static const String api = "$baseUrl:$port/graphql";
+}
+
+mixin AppRoutes {
+  static const home = "/";
+  static const login = "/login";
+}
+
+mixin ValidatorRegex {
+  static const String email = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
+  static const String password = r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$';
+  static const String phone = r'^[6-9][0-9]{7}$';
+}
+
+mixin SKImages {
+  static const logo = 'assets/logo.png';
+  static const leftBottom = 'assets/png/left_bottom.png';
+  static const rightTop = 'assets/png/right_top.png';
+}
+
+mixin LanguageTypes {
+  static const Locale mongolia = Locale('mn');
+  static const Locale korean = Locale('ko');
+  static const Locale english = Locale('en');
+}
+
+enum ThemeModeOption {
+  light,
+  dark,
+  system,
+}
+
+enum FileTypeOptions {
+  video,
+  pdf,
+  audio,
+  image,
+}
+
+enum AddressStatus {
+  self,
+  rent,
+  parents,
+}
+
+enum DriverLicence {
+  a,
+  b,
+  c,
+  d,
+  e,
+  m,
+  none,
+}
