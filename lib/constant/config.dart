@@ -58,3 +58,9 @@ enum DriverLicence {
   m,
   none,
 }
+
+enum SkillSelect {
+  good,
+  medium,
+  bad,
+}
