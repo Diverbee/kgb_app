@@ -22,14 +22,14 @@ class _AppFrameHomeState extends State<AppFrameHome> {
   int _selectedIndex = 0;
   static const TextStyle optionStyle =
       TextStyle(fontSize: 30, fontWeight: FontWeight.bold);
-  static const List<Widget> _widgetOptions = <Widget>[
-    HomeSection(),
-    Text(
-      'Index 1: Business',
-      style: optionStyle,
-    ),
-    UserInformationPage(),
-  ];
+
+  bool isPrevented = false;
+
+  void togglePreventActions() {
+    isPrevented = !isPrevented;
+  }
+
+  bool getPrevented() => isPrevented;
 
   @override
   Widget build(BuildContext context) {
@@ -37,40 +37,62 @@ class _AppFrameHomeState extends State<AppFrameHome> {
     Size size = MediaQuery.of(context).size;
     bool loggedIn = context.read<AuthProvider>().loggedIn;
 
+    List<Widget> widgetOptions = <Widget>[
+      const HomeSection(),
+      const Text(
+        'Index 1: Business',
+        style: optionStyle,
+      ),
+      UserInformationPage(
+        prevent: togglePreventActions,
+        getPrevention: getPrevented,
+      ),
+    ];
+
     void onItemTappedTarget(int index) async {
-      switch (index) {
-        case 0:
-          setState(() {
-            _selectedIndex = index;
-          });
-        case 1:
-          _scaffoldKey.currentState!.openDrawer();
-          break;
-        case 2:
-          if (loggedIn) {
+      if (isPrevented) {
+        //TODO create modal with warning that excecute function that holded
+      } else {
+        switch (index) {
+          case 0:
             setState(() {
-              _selectedIndex = 1;
+              _selectedIndex = index;
             });
-          } else {
-            //TODO fix login nav
-            bool login =
-                (await Navigator.pushNamed(context, AppRoutes.login) as bool);
-            print(login);
-          }
-        case 3:
-          setState(() {
-            _selectedIndex = 2;
-          });
-        // if (loggedIn) {
-        //   setState(() {
-        //     _selectedIndex = 2;
-        //   });
-        // } else {
-        //   //TODO fix login nav
-        //   bool login =
-        //       (await Navigator.pushNamed(context, AppRoutes.login) as bool);
-        //   print(login);
-        // }
+          case 1:
+            _scaffoldKey.currentState!.openDrawer();
+            break;
+          case 2:
+            if (loggedIn) {
+              setState(() {
+                _selectedIndex = 1;
+              });
+            } else {
+              //TODO fix login nav
+              bool login =
+                  (await Navigator.pushNamed(context, AppRoutes.login) as bool);
+              print(login);
+              if (login) {
+                //TODO create actions after successfull login or register
+              } else {
+                //TODO fallback or do nothng based on situation / after login page completed /
+              }
+            }
+          case 3:
+            setState(() {
+              _selectedIndex = 2;
+            });
+          // TODO temp
+          // if (loggedIn) {
+          //   setState(() {
+          //     _selectedIndex = 2;
+          //   });
+          // } else {
+          //   //TODO fix login nav
+          //   bool login =
+          //       (await Navigator.pushNamed(context, AppRoutes.login) as bool);
+          //   print(login);
+          // }
+        }
       }
     }
 
@@ -101,6 +123,7 @@ class _AppFrameHomeState extends State<AppFrameHome> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         items: <BottomNavigationBarItem>[
+          // TODO Use diffrent icons
           BottomNavigationBarItem(
             icon: const Icon(CupertinoIcons.home),
             label: StringUtils.translate(context, "menu_home"),
@@ -131,7 +154,7 @@ class _AppFrameHomeState extends State<AppFrameHome> {
         selectedLabelStyle: const TextStyle(height: 1.3, fontSize: 14),
         unselectedLabelStyle: const TextStyle(height: 1.3, fontSize: 14),
       ),
-      body: _widgetOptions.elementAt(_selectedIndex),
+      body: widgetOptions.elementAt(_selectedIndex),
     );
   }
 }

@@ -1,12 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:percent_indicator/percent_indicator.dart';
+import './widgets/table.dart';
+import './widgets/user_info.dart';
 
 class UserInformationPage extends StatefulWidget {
-  const UserInformationPage({super.key});
+  const UserInformationPage({
+    super.key,
+    required this.prevent,
+    required this.getPrevention,
+  });
+  final Function() prevent;
+  final bool Function() getPrevention;
 
   @override
   State<UserInformationPage> createState() => _UserInformationPageState();
@@ -28,99 +35,20 @@ class _UserInformationPageState extends State<UserInformationPage> {
             LinearPercentIndicator(
               //TODO Account percent indicator
               lineHeight: 5,
-              percent: .67,
+              percent: .69,
               progressColor: theme.colorScheme.primary,
-              trailing: Text("67%"),
+              trailing: Text("69%"),
             ),
             20.height,
-            Container(
-              decoration: boxDecorationWithRoundedCorners(
-                backgroundColor: theme.disabledColor.withOpacity(.1),
-              ),
-              clipBehavior: Clip.hardEdge,
-              height: size.height * .12,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(left: 15),
-                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                    decoration: boxDecorationWithRoundedCorners(
-                      backgroundColor: theme.colorScheme.primary,
-                      // TODO create profile image by using decoration image
-                    ),
-                    height: size.height * .1,
-                    child: const AspectRatio(
-                      aspectRatio: 1 / 1,
-                    ),
-                  ),
-                  10.width,
-                  Container(
-                    padding: const EdgeInsets.symmetric(vertical: 5),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "firstname lastname",
-                          // TODO full user name here
-                          style: theme.textTheme.titleLarge!.copyWith(
-                            overflow: TextOverflow.fade,
-                          ),
-                        ),
-                        Text(
-                          // TODO Profession here
-                          "Profession",
-                          style: theme.textTheme.titleMedium!.copyWith(
-                            overflow: TextOverflow.fade,
-                          ),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Center(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: radius(100),
-                                  color: theme.colorScheme.primary,
-                                ),
-                                height: 10,
-                                width: 10,
-                              ),
-                            ),
-                            5.width,
-                            Text(
-                              // TODO sex section
-                              "sex",
-                              style: theme.textTheme.titleMedium!.copyWith(
-                                overflow: TextOverflow.fade,
-                              ),
-                            ).expand(),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ).expand(),
-                  Container(
-                    alignment: Alignment.topCenter,
-                    child: IconButton(
-                      //TODO user edit data
-                      onPressed: () {},
-                      color: theme.colorScheme.onSecondary,
-                      iconSize: 20,
-                      icon: Icon(Icons.edit),
-                    ),
-                  ),
-                ],
-              ),
+            const UserDataBox(
+              firstName: "firstName",
+              lastName: "LastName",
+              pro: "Profession",
+              sex: "sex",
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildRow(theme, "rd", "DB00000000",
                     icon: Icons.chrome_reader_mode_outlined),
                 buildRow(theme, "birth_date", "2000-01-01",
@@ -142,152 +70,85 @@ class _UserInformationPageState extends State<UserInformationPage> {
                 buildRow(theme, "address_status", "self",
                     icon: CupertinoIcons.lasso),
               ],
-              "essential_info",
+              textId: "essential_info",
               divider: <int, TableColumnWidth>{
                 0: FixedColumnWidth(size.width * .3),
                 1: const FlexColumnWidth(),
               },
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
               ],
-              "activity_reward",
+              textId: "activity_reward",
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
               ],
-              "computer_skill",
+              textId: "computer_skill",
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
               ],
-              "course_enroll",
+              textId: "course_enroll",
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
               ],
-              "education",
+              textId: "education",
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
               ],
-              "language_skills",
+              textId: "language_skills",
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
               ],
-              "profession",
+              textId: "profession",
             ),
             15.height,
-            buildTable(
-              theme,
-              size,
-              [
+            CustomUserDataTable(
+              children: [
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
                 buildActivityRow(theme),
               ],
-              "experiance",
+              textId: "experiance",
             ),
             15.height,
           ],
         ).paddingSymmetric(horizontal: size.width * .05),
-      ),
-    );
-  }
-
-  Widget buildTable(
-      ThemeData theme, Size size, List<TableRow> children, String textId,
-      {Map<int, TableColumnWidth>? divider}) {
-    return Container(
-      clipBehavior: Clip.hardEdge,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-      decoration: boxDecorationWithRoundedCorners(
-        backgroundColor: theme.disabledColor.withOpacity(.1),
-      ),
-      child: Column(
-        children: [
-          SizedBox(
-            width: double.infinity,
-            child: Text(
-              StringUtils.translate(context, textId),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge!.copyWith(
-                shadows: [
-                  Shadow(
-                    color: theme.colorScheme.onSecondary,
-                    offset: const Offset(0, -5),
-                  )
-                ],
-                color: Colors.transparent,
-                decoration: TextDecoration.underline,
-                decorationThickness: 2,
-              ),
-            ),
-          ),
-          20.height,
-          SizedBox(
-            child: Table(
-              border: TableBorder(
-                horizontalInside:
-                    BorderSide(color: theme.disabledColor, width: 1),
-                verticalInside:
-                    BorderSide(color: theme.disabledColor, width: 1),
-              ),
-              columnWidths: divider ??
-                  <int, TableColumnWidth>{
-                    0: FixedColumnWidth(size.width * .2),
-                    1: FixedColumnWidth(size.width * .2),
-                    2: const FlexColumnWidth(),
-                  },
-              defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-              children: children,
-            ),
-          ),
-        ],
       ),
     );
   }

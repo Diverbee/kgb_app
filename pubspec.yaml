@@ -46,6 +46,7 @@ dependencies:
   flutter_toggle_tab: ^1.4.1
   grouped_checkbox: ^2.0.0
   percent_indicator: ^4.0.1
+  graphql_flutter: ^5.1.2
 
 
 dev_dependencies:
