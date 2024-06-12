@@ -20,7 +20,7 @@ void main() async {
   AppLanguageProvider appLanguage = AppLanguageProvider();
   await appLanguage.fetchLocale();
   final HttpLink httpLink = HttpLink(ConnectionConfig.api, defaultHeaders: {
-    "Accept-Language": getStringAsync("language_code", defaultValue: "mn"),
+    "lang": getStringAsync("language_code", defaultValue: "mn"),
   });
 
   final AuthLink authLink = AuthLink(

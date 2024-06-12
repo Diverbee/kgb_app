@@ -1,8 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:kgb/model/user_model.dart';
+import 'package:kgb/provider/auth_provider.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:percent_indicator/percent_indicator.dart';
+import 'package:provider/provider.dart';
 import './widgets/table.dart';
 import './widgets/user_info.dart';
 
@@ -24,6 +27,7 @@ class _UserInformationPageState extends State<UserInformationPage> {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     ThemeData theme = Theme.of(context);
+    UserModel userData = context.read<AuthProvider>().userData;
     return Scrollbar(
       child: SingleChildScrollView(
         child: Column(
@@ -40,11 +44,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
               trailing: Text("69%"),
             ),
             20.height,
-            const UserDataBox(
-              firstName: "firstName",
-              lastName: "LastName",
+            UserDataBox(
+              firstName: userData.firstName,
+              lastName: userData.lastName,
               pro: "Profession",
-              sex: "sex",
+              sex: "Male",
+              avatar: userData.avatar,
             ),
             15.height,
             CustomUserDataTable(

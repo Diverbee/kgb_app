@@ -51,7 +51,7 @@ class _LoginInputWithValidtorState extends State<LoginInputWithValidtor> {
       focusNode: inputFocusNode,
       cursorColor: theme.colorScheme.primary,
       style: theme.textTheme.titleMedium,
-      // controller: widget.controller,
+      controller: widget.controller,
       keyboardType: widget.inputType,
       decoration: InputDecoration(
         labelText: widget.label,

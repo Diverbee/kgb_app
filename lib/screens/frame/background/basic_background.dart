@@ -7,10 +7,13 @@ class BasicBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
     return Stack(
       children: [
         Positioned(
-          bottom: -50,
+          // TODO might me Temp solutiuon check it more
+          top: size.height * .65,
+          // bottom: -50,
           left: 0,
           child: Image.asset(
             SKImages.leftBottom,

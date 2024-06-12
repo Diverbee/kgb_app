@@ -1,64 +1,52 @@
 class UserModel {
   final String id;
-  final int pk;
-  final String? nickname;
+  final String firstName;
+  final String lastName;
+  final String avatar;
+  final String email;
   final String phone;
-  final String photo;
-  final bool isStudent;
-  final bool isTeacher;
-  final bool isEmployee;
 
   UserModel({
     required this.id,
-    required this.pk,
-    this.nickname,
+    required this.firstName,
+    required this.lastName,
+    required this.avatar,
+    required this.email,
     required this.phone,
-    required this.photo,
-    required this.isStudent,
-    required this.isTeacher,
-    required this.isEmployee,
   });
 
   UserModel copyWith({
     String? id,
-    int? pk,
-    String? nickname,
+    String? firstName,
+    String? lastName,
+    String? avatar,
+    String? email,
     String? phone,
-    String? photo,
-    bool? isStudent,
-    bool? isTeacher,
-    bool? isEmployee,
   }) =>
       UserModel(
         id: id ?? this.id,
-        pk: pk ?? this.pk,
-        nickname: nickname ?? this.nickname,
+        firstName: firstName ?? this.firstName,
+        lastName: lastName ?? this.lastName,
+        avatar: avatar ?? this.avatar,
         phone: phone ?? this.phone,
-        photo: photo ?? this.photo,
-        isStudent: isStudent ?? this.isStudent,
-        isTeacher: isTeacher ?? this.isTeacher,
-        isEmployee: isEmployee ?? this.isEmployee,
+        email: email ?? this.email,
       );
 
   Map<String, dynamic> toMap() => <String, dynamic>{
         'id': id,
-        'pk': pk,
-        'nickname': nickname,
+        'firstName': firstName,
+        'lastName': lastName,
+        'avatar': avatar,
         'phone': phone,
-        'photo': photo,
-        'isStudent': isStudent,
-        'isTeacher': isTeacher,
-        'isEmployee': isEmployee,
+        'email': email,
       };
 
   factory UserModel.fromMap(Map<String, dynamic> map) => UserModel(
         id: map['id'] as String,
-        pk: map['pk'] as int,
-        nickname: map['nickname'] as String?,
         phone: map['phone'] as String,
-        photo: map['photo'] as String,
-        isStudent: map['isStudent'] as bool,
-        isTeacher: map['isTeacher'] as bool,
-        isEmployee: map['isEmployee'] as bool,
+        firstName: map['firstName'] as String,
+        lastName: map['lastName'] as String,
+        avatar: map['avatar'] as String,
+        email: map['email'] as String,
       );
 }

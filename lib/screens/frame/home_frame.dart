@@ -67,31 +67,48 @@ class _AppFrameHomeState extends State<AppFrameHome> {
                 _selectedIndex = 1;
               });
             } else {
-              //TODO fix login nav
+              // TODO !!!!!!
+              //! keep eye on this function
               bool login =
                   (await Navigator.pushNamed(context, AppRoutes.login) as bool);
-              print(login);
               if (login) {
-                //TODO create actions after successfull login or register
+                setState(() {
+                  _selectedIndex = 1;
+                });
               } else {
-                //TODO fallback or do nothng based on situation / after login page completed /
+                if (context.mounted) {
+                  toast(
+                    StringUtils.translate(context, "error_login_failed"),
+                    bgColor: theme.colorScheme.secondary,
+                    textColor: theme.colorScheme.onSecondary,
+                  );
+                }
               }
             }
           case 3:
-            setState(() {
-              _selectedIndex = 2;
-            });
-          // TODO temp
-          // if (loggedIn) {
-          //   setState(() {
-          //     _selectedIndex = 2;
-          //   });
-          // } else {
-          //   //TODO fix login nav
-          //   bool login =
-          //       (await Navigator.pushNamed(context, AppRoutes.login) as bool);
-          //   print(login);
-          // }
+            if (loggedIn) {
+              setState(() {
+                _selectedIndex = 2;
+              });
+            } else {
+              // TODO !!!!!!
+              //! keep eye on this function
+              bool login =
+                  (await Navigator.pushNamed(context, AppRoutes.login) as bool);
+              if (login) {
+                setState(() {
+                  _selectedIndex = 2;
+                });
+              } else {
+                if (context.mounted) {
+                  toast(
+                    StringUtils.translate(context, "error_login_failed"),
+                    bgColor: theme.colorScheme.secondary,
+                    textColor: theme.colorScheme.onSecondary,
+                  );
+                }
+              }
+            }
         }
       }
     }

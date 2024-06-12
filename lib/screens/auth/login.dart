@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:kgb/api/auth_ql.dart';
+import 'package:kgb/constant/config.dart';
+import 'package:kgb/provider/auth_provider.dart';
+import 'package:provider/provider.dart';
 import './widgets/input.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
@@ -17,9 +22,10 @@ class LoginPageWidget extends StatefulWidget {
 
 class _LoginPageWidgetState extends State<LoginPageWidget> {
   final TextEditingController userTextController =
-      TextEditingController(text: "");
+      TextEditingController(text: "gm@gmail.com");
   final TextEditingController passwordTextController =
-      TextEditingController(text: "");
+      TextEditingController(text: "pass");
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -37,39 +43,119 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
           ),
         ),
         20.height,
-        LoginInputWithValidtor(
-          label: StringUtils.translate(context, "email"),
-          hintText: StringUtils.translate(context, "email_hint"),
-          icon: CupertinoIcons.person,
-          controller: userTextController,
-        ),
-        20.height,
-        LoginInputWithValidtor(
-          label: StringUtils.translate(context, "password"),
-          hintText: StringUtils.translate(context, "password_hint"),
-          icon: CupertinoIcons.lock,
-          controller: passwordTextController,
-          canBeUnobstract: true,
-          obstract: true,
-          done: true,
-        ),
-        20.height,
-        SizedBox(
-          width: double.infinity,
-          height: 50,
-          child: ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: theme.colorScheme.primary,
-              shape: RoundedRectangleBorder(borderRadius: radius(15)),
-            ),
-            child: Text(
-              StringUtils.translate(context, 'login'),
-              style: theme.textTheme.titleMedium!.copyWith(
-                color: theme.colorScheme.background,
-              ),
-            ),
+        Mutation(
+          options: MutationOptions(
+            document: gql(AuthQL.login),
+            fetchPolicy: FetchPolicy.networkOnly,
+            onCompleted: (data) async {
+              if (data?["login"] != null) {
+                if (data!["login"]["success"]) {
+                  setValue("token", data["login"]["token"]);
+                  bool updateUser =
+                      await context.read<AuthProvider>().updateUserData();
+                  if (context.mounted) {
+                    if (updateUser) {
+                      Navigator.pop(context, true);
+                      toast(
+                        StringUtils.translate(context, "success_login"),
+                        bgColor: theme.colorScheme.secondary,
+                        textColor: theme.colorScheme.onSecondary,
+                      );
+                    } else {
+                      removeKey("token");
+                      toast(
+                        StringUtils.translate(context, "error_login"),
+                        bgColor: theme.colorScheme.secondary,
+                        textColor: theme.colorScheme.onSecondary,
+                      );
+                    }
+                  }
+                } else {
+                  toast(
+                    data["login"]["errors"]["password"],
+                    bgColor: theme.colorScheme.secondary,
+                    textColor: theme.colorScheme.onSecondary,
+                  );
+                }
+              }
+            },
           ),
+          builder: (runMutation, result) {
+            return Form(
+              key: formKey,
+              child: Column(
+                children: [
+                  LoginInputWithValidtor(
+                    label: StringUtils.translate(context, "email"),
+                    hintText: StringUtils.translate(context, "email_hint"),
+                    icon: CupertinoIcons.person,
+                    controller: userTextController,
+                    validationCallback: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return StringUtils.translate(
+                            context, "error_empty_email");
+                      }
+                      if (!RegExp(ValidatorRegex.email)
+                          .hasMatch(value.trim())) {
+                        return StringUtils.translate(context, "error_email");
+                      }
+                      return null;
+                    },
+                  ),
+                  20.height,
+                  LoginInputWithValidtor(
+                    label: StringUtils.translate(context, "password"),
+                    hintText: StringUtils.translate(context, "password_hint"),
+                    icon: CupertinoIcons.lock,
+                    controller: passwordTextController,
+                    canBeUnobstract: true,
+                    obstract: true,
+                    done: true,
+                    onDone: () {
+                      if (formKey.currentState!.validate()) {
+                        runMutation({
+                          "email": userTextController.text,
+                          "password": passwordTextController.text,
+                        });
+                      }
+                    },
+                    validationCallback: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return StringUtils.translate(
+                            context, "error_empty_password");
+                      }
+                      return null;
+                    },
+                  ),
+                  20.height,
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          runMutation({
+                            "email": userTextController.text,
+                            "password": passwordTextController.text,
+                          });
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: theme.colorScheme.primary,
+                        shape: RoundedRectangleBorder(borderRadius: radius(15)),
+                      ),
+                      child: Text(
+                        StringUtils.translate(context, 'login'),
+                        style: theme.textTheme.titleMedium!.copyWith(
+                          color: theme.colorScheme.background,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
         20.height,
         Center(
@@ -94,5 +180,12 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
         ),
       ],
     ).paddingSymmetric(horizontal: size.width * .1);
+  }
+
+  @override
+  void dispose() {
+    userTextController.dispose();
+    passwordTextController.dispose();
+    super.dispose();
   }
 }

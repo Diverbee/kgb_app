@@ -1,41 +1,52 @@
-// import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-// import 'package:nb_utils/nb_utils.dart';
-// import 'package:tenger/api/request.dart';
-// import 'package:tenger/model/user_model.dart';
+import 'package:kgb/api/request.dart';
+import 'package:kgb/model/user_model.dart';
+import 'package:nb_utils/nb_utils.dart';
 
 class AuthProvider extends ChangeNotifier {
   bool loading = false;
   bool loggedIn = false;
-  // UserModel userData = UserModel(
-  //   id: "",
-  //   pk: 0,
-  //   phone: '',
-  //   nickname: "",
-  //   photo: "",
-  //   isEmployee: false,
-  //   isStudent: false,
-  //   isTeacher: false,
-  // );
+  UserModel userData = UserModel(
+    id: "",
+    avatar: "",
+    email: "",
+    firstName: "",
+    lastName: "",
+    phone: "",
+  );
 
-  // updateUserData() async {
-  //   loading = true;
-  //   notifyListeners();
-  //   try {
-  //     var response = await SendRequests.queryME();
-  //     userData = UserModel.fromMap(response);
-  //     return true;
-  //   } catch (e) {
-  //     print("error --> ${e.toString()}");
-  //   }
-  //   loading = false;
-  //   notifyListeners();
-  //   return false;
-  // }
+  updateUserData() async {
+    loading = true;
+    notifyListeners();
+    try {
+      var response = await SendRequests.queryME();
+      if (response != null) {
+        userData = UserModel.fromMap(response);
+      }
+      loggedIn = true;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      print("error --> ${e.toString()}");
+    }
+    loading = false;
+    notifyListeners();
+    return false;
+  }
 
-  // signout() async {
-  //   removeKey("token");
-  // }
+  signout() async {
+    removeKey("token");
+    loggedIn = false;
+    userData = UserModel(
+      id: "",
+      avatar: "",
+      email: "",
+      firstName: "",
+      lastName: "",
+      phone: "",
+    );
+    notifyListeners();
+  }
 
   // Future<void> getUserData() async {
   //   try {

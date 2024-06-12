@@ -17,7 +17,6 @@ enum LoginPageOption {
 
 class _LoginPageFrameState extends State<LoginPageFrame> {
   LoginPageOption currentPageType = LoginPageOption.login;
-  bool loginSuccess = false;
 
   void togglePage() {
     setState(() {
@@ -37,16 +36,19 @@ class _LoginPageFrameState extends State<LoginPageFrame> {
         if (didPop) {
           return;
         } else {
-          Navigator.pop(context, loginSuccess);
+          Navigator.pop(context, false);
         }
       },
       child: Scaffold(
-        resizeToAvoidBottomInset: LoginPageOption.login == currentPageType,
+        // TODO check the register page
+        // resizeToAvoidBottomInset: LoginPageOption.login == currentPageType,
         appBar: AppBar(
           surfaceTintColor: Colors.transparent,
         ),
-        body: BasicBackground(
-          child: buildPageForm(),
+        body: SafeArea(
+          child: BasicBackground(
+            child: buildPageForm(),
+          ),
         ),
       ),
     );

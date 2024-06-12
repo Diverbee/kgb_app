@@ -1,3 +1,38 @@
+import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:kgb/api/auth_ql.dart';
+import 'package:kgb/constant/config.dart';
+import 'package:nb_utils/nb_utils.dart';
+
+enum RequestType {
+  query,
+  mutation,
+}
+
+class BaseApi {
+  static Future<QueryResult?> getResponse({
+    required RequestType type,
+    QueryOptions? actionQuery,
+    MutationOptions? actionMutation,
+  }) async {
+    QueryResult? result;
+    final httpLink = HttpLink(ConnectionConfig.api);
+    final token = getStringAsync("token");
+    final authLink = AuthLink(getToken: () async => 'JWT $token');
+    Link link = authLink.concat(httpLink);
+    final GraphQLClient client = GraphQLClient(
+      cache: GraphQLCache(),
+      link: link,
+    );
+
+    if (type == RequestType.query) {
+      result = await client.query(actionQuery!);
+    }
+    if (type == RequestType.mutation) {
+      result = await client.mutate(actionMutation!);
+    }
+    return result;
+  }
+}
 // class BaseApi {
 //   static Future<dynamic> getResponse({
 //     operations,
@@ -34,20 +69,23 @@
 //   }
 // }
 
-// class SendRequests {
-//   static Future<Map<String, dynamic>> queryME() async {
-//     Map<String, dynamic> result = {};
-//     final String token = getStringAsync('token');
-//     await BaseApi.getResponse(
-//       operations: {"query": AuthQL.me, "variables": {}},
-//       token: token,
-//     ).onError((error, stackTrace) => null).then((res) {
-//       if (res["me"] != null) {
-//         result = res["me"];
-//       }
-//     });
-//     return result;
-//   }
+class SendRequests {
+  static Future<Map<String, dynamic>?> queryME() async {
+    Map<String, dynamic>? result;
+    await BaseApi.getResponse(
+        type: RequestType.query,
+        actionQuery: QueryOptions(
+          document: gql(AuthQL.me),
+          fetchPolicy: FetchPolicy.networkOnly,
+        )).onError((error, stackTrace) => null).then((res) {
+      if (res?.data != null) {
+        if (res!.data?['me'] != null) {
+          result = res.data!['me'];
+        }
+      }
+    });
+    return result;
+  }
 
 //   static Future<Map> fetchAllForums(int pageKey, int perPage) async {
 //     Map result = {};
@@ -179,4 +217,4 @@
 //     });
 //     return result;
 //   }
-// }
+}

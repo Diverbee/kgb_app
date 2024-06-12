@@ -15,7 +15,8 @@ mixin AppRoutes {
 mixin ValidatorRegex {
   static const String email = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
   static const String password = r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$';
-  static const String phone = r'^[6-9][0-9]{7}$';
+  static const String mongoliaPhone = r'^[6-9][0-9]{7}$';
+  static const String koreanPhone = r'^\d{2,4}-?\d{2,4}-?\d{2,4}$';
 }
 
 mixin SKImages {

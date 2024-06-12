@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kgb/constant/config.dart';
 import 'package:nb_utils/nb_utils.dart';
 
 class UserDataBox extends StatelessWidget {
@@ -8,11 +9,13 @@ class UserDataBox extends StatelessWidget {
     required this.lastName,
     required this.pro,
     required this.sex,
+    required this.avatar,
   });
   final String firstName;
   final String lastName;
   final String pro;
   final String sex;
+  final String? avatar;
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +39,9 @@ class UserDataBox extends StatelessWidget {
               // TODO create profile image by using decoration image
             ),
             height: size.height * .1,
-            child: const AspectRatio(
+            child: AspectRatio(
               aspectRatio: 1 / 1,
+              // child: Image.network("${ConnectionConfig.mediaUrl}$avatar"),
             ),
           ),
           10.width,
