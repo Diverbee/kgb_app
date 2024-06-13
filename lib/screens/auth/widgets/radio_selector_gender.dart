@@ -31,7 +31,8 @@ class _RadioSelectorGenderState extends State<RadioSelectorGender> {
                   groupValue: _character,
                   onChanged: (Gender? value) {
                     if (value != null) {
-                      widget.callback(value.name.toUpperCase());
+                      String gender = value.name.toUpperCase();
+                      widget.callback(gender);
                     }
                     setState(() {
                       _character = value;

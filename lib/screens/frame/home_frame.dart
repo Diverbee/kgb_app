@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 import 'package:kgb/constant/config.dart';
 import 'package:kgb/provider/auth_provider.dart';
 import 'package:kgb/screens/frame/widgets/menu.dart';
@@ -9,6 +10,7 @@ import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import './widgets/search_input.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class AppFrameHome extends StatefulWidget {
   const AppFrameHome({super.key});
@@ -142,15 +144,15 @@ class _AppFrameHomeState extends State<AppFrameHome> {
         items: <BottomNavigationBarItem>[
           // TODO Use diffrent icons
           BottomNavigationBarItem(
-            icon: const Icon(CupertinoIcons.home),
+            icon: const SvgIcon(icon: SvgIconData(SKIcons.home)),
             label: StringUtils.translate(context, "menu_home"),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.menu),
+            icon: const SvgIcon(icon: SvgIconData(SKIcons.burgerMenu)),
             label: StringUtils.translate(context, "menu_burger"),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.bookmark_border),
+            icon: const SvgIcon(icon: SvgIconData(SKIcons.saved)),
             label: StringUtils.translate(context, "menu_saved"),
           ),
           BottomNavigationBarItem(

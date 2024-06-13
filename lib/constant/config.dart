@@ -19,6 +19,12 @@ mixin ValidatorRegex {
   static const String koreanPhone = r'^\d{2,4}-?\d{2,4}-?\d{2,4}$';
 }
 
+mixin SKIcons {
+  static const home = "assets/icon/home.svg";
+  static const burgerMenu = "assets/icon/burger_menu.svg";
+  static const saved = "assets/icon/saved.svg";
+}
+
 mixin SKImages {
   static const logo = 'assets/logo.png';
   static const leftBottom = 'assets/png/left_bottom.png';
