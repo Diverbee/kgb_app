@@ -23,6 +23,7 @@ class InfoQL {
         phone
         phone2
         salary
+        registerNumber
       }
     }
   ''';

@@ -1,18 +1,18 @@
 class EducationModel {
   final String endAt;
   final String id;
-  final String mark;
-  final String occupation;
-  final String school;
+  final String? mark;
+  final String? occupation;
+  final String? school;
   final String startAt;
   final EducationDegreeModel degree;
 
   EducationModel({
     required this.endAt,
     required this.id,
-    required this.mark,
-    required this.occupation,
-    required this.school,
+    this.mark,
+    this.occupation,
+    this.school,
     required this.startAt,
     required this.degree,
   });
@@ -49,9 +49,9 @@ class EducationModel {
   factory EducationModel.fromMap(Map<String, dynamic> map) => EducationModel(
         endAt: map['endAt'] as String,
         id: map['id'] as String,
-        mark: map['mark'] as String,
-        occupation: map['occupation'] as String,
-        school: map['school'] as String,
+        mark: map['mark'] as String?,
+        occupation: map['occupation'] as String?,
+        school: map['school'] as String?,
         startAt: map['startAt'] as String,
         degree: EducationDegreeModel.fromMap(map['degree']),
       );

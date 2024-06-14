@@ -4,7 +4,7 @@ class ConnectionConfig {
   static const String baseUrl = "http://192.168.0.117";
   static const String port = "8000";
   static const String mediaUrl = "$baseUrl:$port/media/";
-  static const String api = "$baseUrl:$port/graphql";
+  static const String api = "$baseUrl:$port/graphql/";
 }
 
 mixin AppRoutes {
@@ -29,6 +29,7 @@ mixin SKImages {
   static const logo = 'assets/logo.png';
   static const leftBottom = 'assets/png/left_bottom.png';
   static const rightTop = 'assets/png/right_top.png';
+  static const loadingGIF = "assets/gif/loading.gif";
 }
 
 mixin LanguageTypes {

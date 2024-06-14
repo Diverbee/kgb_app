@@ -5,5 +5,8 @@
     "menu_saved": "saved",
     "menu_user": "user",
     "phone_missing": "Утасны дугаараа оруулна уу",
-    "select_text": "select text"
+    "select_text": "select text",
+    "skill_bad": "bad",
+    "skill_medium": "medium",
+    "skill_good": "good"
 }

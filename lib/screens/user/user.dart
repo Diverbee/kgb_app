@@ -1,5 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:kgb/api/info_ql.dart';
+import 'package:kgb/constant/config.dart';
+import 'package:kgb/model/activity_info_model.dart';
+import 'package:kgb/model/computer_skill_info_model.dart';
+import 'package:kgb/model/education_model.dart';
+import 'package:kgb/model/enrollment_model.dart';
+import 'package:kgb/model/essential_info_model.dart';
+import 'package:kgb/model/language_skill_model.dart';
 import 'package:kgb/model/user_model.dart';
 import 'package:kgb/provider/auth_provider.dart';
 import 'package:kgb/utils/text_translate_util.dart';
@@ -52,105 +61,305 @@ class _UserInformationPageState extends State<UserInformationPage> {
               avatar: userData.avatar,
             ),
             15.height,
-            CustomUserDataTable(
-              children: [
-                buildRow(theme, "rd", "DB00000000",
-                    icon: Icons.chrome_reader_mode_outlined),
-                buildRow(theme, "birth_date", "2000-01-01",
-                    icon: Icons.date_range),
-                buildRow(theme, "address",
-                    "Mongolia, Ulaanbaatar, BZD, 12 district, 12 apartment",
-                    icon: Icons.location_on_outlined),
-                buildRow(theme, "phone", "98989898",
-                    icon: CupertinoIcons.phone),
-                buildRow(theme, "phone_2", "90909090",
-                    icon: CupertinoIcons.phone),
-                buildRow(theme, "email", "example@mail.mn",
-                    icon: CupertinoIcons.mail),
-                buildRow(theme, "married", "true",
-                    icon: Icons.switch_account_outlined),
-                buildRow(theme, "tax_book", "true", icon: Icons.note_outlined),
-                buildRow(theme, "driver_licence", "A, B, C",
-                    icon: CupertinoIcons.rectangle_paperclip),
-                buildRow(theme, "address_status", "self",
-                    icon: CupertinoIcons.lasso),
-              ],
-              textId: "essential_info",
-              divider: <int, TableColumnWidth>{
-                0: FixedColumnWidth(size.width * .3),
-                1: const FlexColumnWidth(),
+            Query(
+              options: QueryOptions(
+                document: gql(InfoQL.myInfo),
+              ),
+              builder: (result, {fetchMore, refetch}) {
+                if (result.data?['myInformation'] != null) {
+                  EssentailInfoModel user =
+                      EssentailInfoModel.fromMap(result.data!['myInformation']);
+                  return CustomUserDataTable(
+                    children: [
+                      buildRow(theme, "rd",
+                          user.registerNumber ?? StringUtils.noData(context),
+                          icon: Icons.chrome_reader_mode_outlined),
+                      buildRow(theme, "birth_date",
+                          user.birthDate ?? StringUtils.noData(context),
+                          icon: Icons.date_range),
+                      buildRow(theme, "address",
+                          user.address ?? StringUtils.noData(context),
+                          icon: Icons.location_on_outlined),
+                      buildRow(theme, "phone", user.phone,
+                          icon: CupertinoIcons.phone),
+                      buildRow(theme, "phone_2",
+                          user.phone2 ?? StringUtils.noData(context),
+                          icon: CupertinoIcons.phone),
+                      buildRow(theme, "email", user.email,
+                          icon: CupertinoIcons.mail),
+                      buildRow(
+                          theme,
+                          "married",
+                          user.isMarried == null
+                              ? StringUtils.translate(context, "not_married")
+                              : user.isMarried!
+                                  ? StringUtils.translate(context, "married")
+                                  : StringUtils.translate(
+                                      context, "not_married"),
+                          icon: Icons.switch_account_outlined),
+                      buildRow(
+                          theme,
+                          "tax_book",
+                          user.haveTaxBook == null
+                              ? StringUtils.translate(context, 'have')
+                              : user.haveTaxBook!
+                                  ? StringUtils.translate(context, 'have')
+                                  : StringUtils.translate(context, 'dont_have'),
+                          icon: Icons.note_outlined),
+                      buildRow(theme, "driver_licence", checkUserDriver(user),
+                          icon: CupertinoIcons.rectangle_paperclip),
+                      buildRow(theme, "address_status",
+                          "status_${user.addressStatus.toLowerCase()}",
+                          icon: CupertinoIcons.lasso),
+                    ],
+                    textId: "essential_info",
+                    divider: <int, TableColumnWidth>{
+                      0: FixedColumnWidth(size.width * .3),
+                      1: const FlexColumnWidth(),
+                    },
+                  );
+                }
+
+                return SizedBox(
+                  height: size.height * .55,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
+                );
               },
             ),
             15.height,
-            CustomUserDataTable(
-              children: [
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-              ],
-              textId: "activity_reward",
+            Query(
+              options: QueryOptions(
+                document: gql(InfoQL.myActivity),
+              ),
+              builder: (result, {fetchMore, refetch}) {
+                if (result.data?['myActivityRewards'] != null) {
+                  List<ActivityRewardModel> activity =
+                      (result.data?['myActivityRewards'] as List)
+                          .map((e) => ActivityRewardModel.fromMap(e))
+                          .toList();
+                  return CustomUserDataTable(
+                    children: activity
+                        .map(
+                          (e) => buildActivityRow(
+                              theme,
+                              e.name ?? StringUtils.noData(context),
+                              e.time ?? StringUtils.noData(context),
+                              e.description ?? StringUtils.noData(context)),
+                        )
+                        .toList(),
+                    textId: "activity_reward",
+                  );
+                }
+                return SizedBox(
+                  height: size.height * .2,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
+                );
+              },
             ),
             15.height,
-            CustomUserDataTable(
-              children: [
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-              ],
-              textId: "computer_skill",
+            Query(
+              options: QueryOptions(document: gql(InfoQL.myComputerSkill)),
+              builder: (result, {fetchMore, refetch}) {
+                if (result.data?['myComputerSkills'] != null) {
+                  List<ComputerSkillInfoModel> computerSkill =
+                      (result.data?['myComputerSkills'] as List)
+                          .map((e) => ComputerSkillInfoModel.fromMap(e))
+                          .toList();
+                  return CustomUserDataTable(
+                    children: computerSkill
+                        .map((e) => buildComputerRow(
+                              theme,
+                              e.name ?? StringUtils.noData(context),
+                              e.skill,
+                              e.isCertificated,
+                            ))
+                        .toList(),
+                    textId: "computer_skill",
+                    divider: <int, TableColumnWidth>{
+                      0: FixedColumnWidth(size.width * .45),
+                      1: FixedColumnWidth(size.width * .2),
+                      2: const FlexColumnWidth(),
+                    },
+                  );
+                }
+
+                return SizedBox(
+                  height: size.height * .2,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
+                );
+              },
             ),
             15.height,
-            CustomUserDataTable(
-              children: [
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-              ],
-              textId: "course_enroll",
+            Query(
+              options: QueryOptions(
+                document: gql(InfoQL.myEnrollment),
+              ),
+              builder: (result, {fetchMore, refetch}) {
+                if (result.data?['myCourseEnrollments'] != null) {
+                  List<CourseEnrollmentModel> enrollment =
+                      (result.data?['myCourseEnrollments'] as List)
+                          .map((e) => CourseEnrollmentModel.fromMap(e))
+                          .toList();
+                  return CustomUserDataTable(
+                    children: enrollment
+                        .map(
+                          (e) => buildCourseEnrollRow(
+                            theme,
+                            e.organization ?? StringUtils.noData(context),
+                            e.subject ?? StringUtils.noData(context),
+                            e.certificate,
+                            formatDateTime(e.startAt, e.endAt),
+                          ),
+                        )
+                        .toList(),
+                    textId: "course_enroll",
+                    //TODO fix the sizing
+                    divider: const <int, TableColumnWidth>{
+                      0: FlexColumnWidth(),
+                      1: FlexColumnWidth(),
+                      2: FlexColumnWidth(),
+                      3: FlexColumnWidth(),
+                    },
+                  );
+                }
+                return SizedBox(
+                  height: size.height * .2,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
+                );
+              },
             ),
             15.height,
-            CustomUserDataTable(
-              children: [
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-              ],
-              textId: "education",
+            Query(
+              options: QueryOptions(
+                document: gql(InfoQL.myEducation),
+              ),
+              builder: (result, {fetchMore, refetch}) {
+                if (result.data?['myEducations'] != null) {
+                  List<EducationModel> education =
+                      (result.data?['myEducations'] as List)
+                          .map((e) => EducationModel.fromMap(e))
+                          .toList();
+                  return CustomUserDataTable(
+                    children: education
+                        .map((e) => buildEducationRow(
+                            theme,
+                            e.school ?? StringUtils.noData(context),
+                            e.degree.name,
+                            e.occupation ?? StringUtils.noData(context),
+                            e.mark ?? StringUtils.noData(context),
+                            formatDateTime(e.startAt, e.endAt)))
+                        .toList(),
+                    textId: "education",
+                    //TODO fix the sizing
+                    divider: const <int, TableColumnWidth>{
+                      0: FlexColumnWidth(),
+                      1: FlexColumnWidth(),
+                      2: FlexColumnWidth(),
+                      3: FlexColumnWidth(),
+                      4: FlexColumnWidth(),
+                    },
+                  );
+                }
+                return SizedBox(
+                  height: size.height * .2,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
+                );
+              },
             ),
             15.height,
-            CustomUserDataTable(
-              children: [
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-              ],
-              textId: "language_skills",
+            Query(
+              options: QueryOptions(document: gql(InfoQL.myLanguageSkill)),
+              builder: (result, {fetchMore, refetch}) {
+                if (result.data?['myForeignLanguages'] != null) {
+                  List<LanguageSklillModel> educationList =
+                      (result.data?['myForeignLanguages'] as List)
+                          .map((e) => LanguageSklillModel.fromMap(e))
+                          .toList();
+                  return CustomUserDataTable(
+                    children: educationList
+                        .map((e) => buildEducationRow(
+                              theme,
+                              e.name ?? StringUtils.noData(context),
+                              e.mark,
+                              e.listeningSkill,
+                              e.speakingSkill,
+                              e.writingSkill,
+                            ))
+                        .toList(),
+                    textId: "language_skills",
+                    divider: <int, TableColumnWidth>{
+                      0: const FlexColumnWidth(),
+                      1: const FlexColumnWidth(),
+                      2: FixedColumnWidth(size.width * .15),
+                      4: FixedColumnWidth(size.width * .15),
+                      5: FixedColumnWidth(size.width * .15),
+                    },
+                  );
+                }
+                return SizedBox(
+                  height: size.height * .2,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
+                );
+              },
             ),
             15.height,
-            CustomUserDataTable(
-              children: [
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-              ],
-              textId: "profession",
+            Query(
+              options: QueryOptions(
+                document: gql(InfoQL.myCertificate),
+              ),
+              builder: (result, {fetchMore, refetch}) {
+                print(result.data);
+                return CustomUserDataTable(
+                  children: [
+                    // buildActivityRow(theme),
+                    // buildActivityRow(theme),
+                    // buildActivityRow(theme),
+                    // buildActivityRow(theme),
+                  ],
+                  textId: "profession",
+                );
+              },
             ),
-            15.height,
-            CustomUserDataTable(
-              children: [
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-                buildActivityRow(theme),
-              ],
-              textId: "experiance",
-            ),
+            // 15.height,
+            // CustomUserDataTable(
+            //   children: [
+            //     buildActivityRow(theme),
+            //     buildActivityRow(theme),
+            //     buildActivityRow(theme),
+            //     buildActivityRow(theme),
+            //   ],
+            //   textId: "experiance",
+            // ),
             15.height,
           ],
         ).paddingSymmetric(horizontal: size.width * .05),
@@ -158,36 +367,123 @@ class _UserInformationPageState extends State<UserInformationPage> {
     );
   }
 
-  TableRow buildActivityRow(ThemeData theme) {
+  TableRow buildActivityRow(
+      ThemeData theme, String firstCell, String secondCell, String thirdCell) {
     return TableRow(
       children: <Widget>[
         TableCell(
           verticalAlignment: TableCellVerticalAlignment.middle,
           child: Text(
-            "rowData",
+            firstCell,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleSmall!.copyWith(
               fontWeight: FontWeight.w400,
             ),
-          ).paddingAll(10),
+          ).paddingAll(5),
         ),
         TableCell(
           verticalAlignment: TableCellVerticalAlignment.middle,
           child: Text(
-            "rowData",
+            secondCell,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleSmall!.copyWith(
               fontWeight: FontWeight.w400,
             ),
-          ).paddingAll(10),
+          ).paddingAll(5),
         ),
         TableCell(
           verticalAlignment: TableCellVerticalAlignment.middle,
           child: Text(
-            "rowData",
+            thirdCell,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleSmall,
-          ).paddingAll(10),
+          ).paddingAll(5),
+        ),
+      ],
+    );
+  }
+
+  TableRow buildComputerRow(
+      ThemeData theme, String firstCell, String secondCell, bool thirdCell) {
+    return TableRow(
+      children: <Widget>[
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            firstCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            StringUtils.translate(context, "skill_${secondCell.toLowerCase()}"),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+            verticalAlignment: TableCellVerticalAlignment.middle,
+            child: Checkbox(
+              value: thirdCell,
+              onChanged: (value) {},
+              shape: RoundedRectangleBorder(
+                borderRadius: radius(100),
+              ),
+              visualDensity: VisualDensity.comfortable,
+            )),
+      ],
+    );
+  }
+
+  TableRow buildCourseEnrollRow(ThemeData theme, String firstCell,
+      String secondCell, String thirdCell, String forthCell) {
+    return TableRow(
+      children: <Widget>[
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            firstCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            secondCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            thirdCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            forthCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingSymmetric(horizontal: 10, vertical: 5),
         ),
       ],
     );
@@ -224,9 +520,110 @@ class _UserInformationPageState extends State<UserInformationPage> {
           child: Text(
             rowData,
             textAlign: TextAlign.center,
-          ).paddingAll(10),
+          ).paddingAll(5),
         ),
       ],
     );
+  }
+
+  TableRow buildEducationRow(
+    ThemeData theme,
+    String firstCell,
+    String secondCell,
+    String thirdCell,
+    String forthCell,
+    String fifthCell,
+  ) {
+    return TableRow(
+      children: <Widget>[
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            firstCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            secondCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            StringUtils.translate(context, "skill_${thirdCell.toLowerCase()}"),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            StringUtils.translate(context, "skill_${forthCell.toLowerCase()}"),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            StringUtils.translate(context, "skill_${fifthCell.toLowerCase()}"),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+      ],
+    );
+  }
+
+  String checkUserDriver(EssentailInfoModel user) {
+    List<String> driverClasses = [];
+    if (user.driverLicenceA) {
+      driverClasses.add("A");
+    }
+    if (user.driverLicenceB) {
+      driverClasses.add("B");
+    }
+    if (user.driverLicenceC) {
+      driverClasses.add("C");
+    }
+    if (user.driverLicenceD) {
+      driverClasses.add("D");
+    }
+    if (user.driverLicenceE) {
+      driverClasses.add("E");
+    }
+    if (user.driverLicenceM) {
+      driverClasses.add("M");
+    }
+    String result = driverClasses.join(", ");
+    return result;
+  }
+
+  String formatDateTime(String first, String last) {
+    List<String> temp1 = first.split("-");
+    String temp3 = temp1[0].substring(2, 4);
+    temp1.remove(temp1[0]);
+    List<String> return1 = [temp3, ...temp1];
+    List<String> temp2 = last.split("-");
+    String temp4 = temp2[0].substring(2, 4);
+    temp2.remove(temp2[0]);
+    List<String> return2 = [temp4, ...temp2];
+
+    return '${return1.join("/")} - ${return2.join("/")}';
   }
 }

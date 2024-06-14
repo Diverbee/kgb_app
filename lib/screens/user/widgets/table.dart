@@ -59,7 +59,7 @@ class _CustomUserDataTableState extends State<CustomUserDataTable> {
               ),
               columnWidths: widget.divider ??
                   <int, TableColumnWidth>{
-                    0: FixedColumnWidth(size.width * .2),
+                    0: FixedColumnWidth(size.width * .25),
                     1: FixedColumnWidth(size.width * .2),
                     2: const FlexColumnWidth(),
                   },

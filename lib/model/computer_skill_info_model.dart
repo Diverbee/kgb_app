@@ -1,13 +1,13 @@
 class ComputerSkillInfoModel {
   final String id;
   final bool isCertificated;
-  final String name;
+  final String? name;
   final String skill;
 
   ComputerSkillInfoModel({
     required this.id,
     required this.isCertificated,
-    required this.name,
+    this.name,
     required this.skill,
   });
 
@@ -35,7 +35,7 @@ class ComputerSkillInfoModel {
       ComputerSkillInfoModel(
         id: map['id'] as String,
         isCertificated: map['isCertificated'] as bool,
-        name: map['name'] as String,
+        name: map['name'] as String?,
         skill: map['skill'] as String,
       );
 }

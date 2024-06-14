@@ -1,8 +1,8 @@
 class LanguageSklillModel {
   final String id;
   final String listeningSkill;
-  final int mark;
-  final String name;
+  final String mark;
+  final String? name;
   final String speakingSkill;
   final String writingSkill;
 
@@ -18,7 +18,7 @@ class LanguageSklillModel {
   LanguageSklillModel copyWith({
     String? id,
     String? listeningSkill,
-    int? mark,
+    String? mark,
     String? name,
     String? speakingSkill,
     String? writingSkill,
@@ -45,8 +45,8 @@ class LanguageSklillModel {
       LanguageSklillModel(
         id: map['id'] as String,
         listeningSkill: map['listeningSkill'] as String,
-        mark: map['mark'] as int,
-        name: map['name'] as String,
+        mark: map['mark'] as String,
+        name: map['name'] as String?,
         speakingSkill: map['speakingSkill'] as String,
         writingSkill: map['writingSkill'] as String,
       );

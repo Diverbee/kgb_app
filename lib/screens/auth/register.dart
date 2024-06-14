@@ -48,7 +48,6 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
               document: gql(AuthQL.register),
               fetchPolicy: FetchPolicy.networkOnly,
               onCompleted: (data) async {
-                print(data);
                 if (data?["register"] != null) {
                   if (data!["register"]["success"]) {
                     setValue("token", data["register"]["token"]);

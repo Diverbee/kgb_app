@@ -6,4 +6,9 @@ class StringUtils {
     AppLocalizations? localizations = AppLocalizations.of(context);
     return localizations!.translate(id) ?? id;
   }
+
+  static String noData(BuildContext context) {
+    AppLocalizations? localizations = AppLocalizations.of(context);
+    return localizations!.translate("no_data") ?? "no_data";
+  }
 }

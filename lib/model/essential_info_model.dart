@@ -1,9 +1,9 @@
 class EssentailInfoModel {
-  final String aboutMe;
-  final String address;
+  final String? aboutMe;
+  final String? address;
   final String addressStatus;
   final String avatar;
-  final String birthDate;
+  final String? birthDate;
   final bool driverLicenceA;
   final bool driverLicenceB;
   final bool driverLicenceC;
@@ -11,22 +11,23 @@ class EssentailInfoModel {
   final bool driverLicenceE;
   final bool driverLicenceM;
   final String email;
-  final String firstName;
+  final String? firstName;
   final String gender;
-  final bool haveTaxBook;
+  final bool? haveTaxBook;
   final String id;
-  final bool isMarried;
-  final String lastName;
+  final bool? isMarried;
+  final String? lastName;
   final String phone;
-  final String phone2;
-  final int salary;
+  final String? phone2;
+  final int? salary;
+  final String? registerNumber;
 
   EssentailInfoModel({
-    required this.aboutMe,
-    required this.address,
+    this.aboutMe,
+    this.address,
     required this.addressStatus,
     required this.avatar,
-    required this.birthDate,
+    this.birthDate,
     required this.driverLicenceA,
     required this.driverLicenceB,
     required this.driverLicenceC,
@@ -34,15 +35,16 @@ class EssentailInfoModel {
     required this.driverLicenceE,
     required this.driverLicenceM,
     required this.email,
-    required this.firstName,
+    this.firstName,
     required this.gender,
-    required this.haveTaxBook,
+    this.haveTaxBook,
     required this.id,
-    required this.isMarried,
-    required this.lastName,
+    this.isMarried,
+    this.lastName,
     required this.phone,
-    required this.phone2,
-    required this.salary,
+    this.phone2,
+    this.salary,
+    this.registerNumber,
   });
 
   EssentailInfoModel copyWith({
@@ -67,6 +69,7 @@ class EssentailInfoModel {
     String? phone,
     String? phone2,
     int? salary,
+    String? registerNumber,
   }) =>
       EssentailInfoModel(
         aboutMe: aboutMe ?? this.aboutMe,
@@ -90,6 +93,7 @@ class EssentailInfoModel {
         phone: phone ?? this.phone,
         phone2: phone2 ?? this.phone2,
         salary: salary ?? this.salary,
+        registerNumber: registerNumber ?? this.registerNumber,
       );
 
   Map<String, dynamic> toMap() => <String, dynamic>{
@@ -114,15 +118,16 @@ class EssentailInfoModel {
         'phone': phone,
         'phone2': phone2,
         'salary': salary,
+        'registerNumber': registerNumber,
       };
 
   factory EssentailInfoModel.fromMap(Map<String, dynamic> map) =>
       EssentailInfoModel(
-        aboutMe: map['aboutMe'] as String,
-        address: map['address'] as String,
+        aboutMe: map['aboutMe'] as String?,
+        address: map['address'] as String?,
         addressStatus: map['addressStatus'] as String,
         avatar: map['avatar'] as String,
-        birthDate: map['birthDate'] as String,
+        birthDate: map['birthDate'] as String?,
         driverLicenceA: map['driverLicenceA'] as bool,
         driverLicenceB: map['driverLicenceB'] as bool,
         driverLicenceC: map['driverLicenceC'] as bool,
@@ -130,14 +135,15 @@ class EssentailInfoModel {
         driverLicenceE: map['driverLicenceE'] as bool,
         driverLicenceM: map['driverLicenceM'] as bool,
         email: map['email'] as String,
-        firstName: map['firstName'] as String,
+        firstName: map['firstName'] as String?,
         gender: map['gender'] as String,
-        haveTaxBook: map['haveTaxBook'] as bool,
+        haveTaxBook: map['haveTaxBook'] as bool?,
         id: map['id'] as String,
-        isMarried: map['isMarried'] as bool,
-        lastName: map['lastName'] as String,
+        isMarried: map['isMarried'] as bool?,
+        lastName: map['lastName'] as String?,
         phone: map['phone'] as String,
-        phone2: map['phone2'] as String,
-        salary: map['salary'] as int,
+        phone2: map['phone2'] as String?,
+        salary: map['salary'] as int?,
+        registerNumber: map['registerNumber'] as String?,
       );
 }

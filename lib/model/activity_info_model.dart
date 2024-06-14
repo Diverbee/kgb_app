@@ -1,8 +1,8 @@
 class ActivityRewardModel {
-  final String description;
+  final String? description;
   final String id;
-  final String name;
-  final String time;
+  final String? name;
+  final String? time;
   ActivityRewardModel({
     required this.description,
     required this.id,
@@ -32,9 +32,9 @@ class ActivityRewardModel {
 
   factory ActivityRewardModel.fromMap(Map<String, dynamic> map) =>
       ActivityRewardModel(
-        description: map['description'] as String,
+        description: map['description'] as String?,
         id: map['id'] as String,
-        name: map['name'] as String,
-        time: map['time'] as String,
+        name: map['name'] as String?,
+        time: map['time'] as String?,
       );
 }

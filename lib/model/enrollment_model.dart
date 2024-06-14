@@ -2,16 +2,16 @@ class CourseEnrollmentModel {
   final String certificate;
   final String endAt;
   final String id;
-  final String organization;
+  final String? organization;
   final String startAt;
-  final String subject;
+  final String? subject;
   CourseEnrollmentModel({
     required this.certificate,
     required this.endAt,
     required this.id,
-    required this.organization,
+    this.organization,
     required this.startAt,
-    required this.subject,
+    this.subject,
   });
 
   CourseEnrollmentModel copyWith({
@@ -45,8 +45,8 @@ class CourseEnrollmentModel {
         certificate: map['certificate'] as String,
         endAt: map['endAt'] as String,
         id: map['id'] as String,
-        organization: map['organization'] as String,
+        organization: map['organization'] as String?,
         startAt: map['startAt'] as String,
-        subject: map['subject'] as String,
+        subject: map['subject'] as String?,
       );
 }
