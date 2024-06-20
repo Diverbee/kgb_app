@@ -2,7 +2,7 @@ class MyCertificateModel {
   final String certificationEndDate;
   final String certifiedDate;
   final String id;
-  final String name;
+  final String? name;
   MyCertificateModel({
     required this.certificationEndDate,
     required this.certifiedDate,
@@ -35,6 +35,6 @@ class MyCertificateModel {
         certificationEndDate: map['certificationEndDate'] as String,
         certifiedDate: map['certifiedDate'] as String,
         id: map['id'] as String,
-        name: map['name'] as String,
+        name: map['name'] as String?,
       );
 }

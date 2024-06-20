@@ -1,11 +1,11 @@
 class WorkPlacesModel {
   final String company;
-  final String doneWork;
+  final String? doneWork;
   final String id;
   final String joinDate;
-  final String position;
+  final String? position;
   final String resignationDate;
-  final String resignationReason;
+  final String? resignationReason;
   final int salary;
   WorkPlacesModel({
     required this.company,
@@ -52,12 +52,12 @@ class WorkPlacesModel {
 
   factory WorkPlacesModel.fromMap(Map<String, dynamic> map) => WorkPlacesModel(
         company: map['company'] as String,
-        doneWork: map['doneWork'] as String,
+        doneWork: map['doneWork'] as String?,
         id: map['id'] as String,
         joinDate: map['joinDate'] as String,
-        position: map['position'] as String,
+        position: map['position'] as String?,
         resignationDate: map['resignationDate'] as String,
-        resignationReason: map['resignationReason'] as String,
+        resignationReason: map['resignationReason'] as String?,
         salary: map['salary'] as int,
       );
 }

@@ -9,7 +9,9 @@ import 'package:kgb/model/education_model.dart';
 import 'package:kgb/model/enrollment_model.dart';
 import 'package:kgb/model/essential_info_model.dart';
 import 'package:kgb/model/language_skill_model.dart';
+import 'package:kgb/model/my_certificate_model.dart';
 import 'package:kgb/model/user_model.dart';
+import 'package:kgb/model/work_places_model.dart';
 import 'package:kgb/provider/auth_provider.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
@@ -302,7 +304,7 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .toList();
                   return CustomUserDataTable(
                     children: educationList
-                        .map((e) => buildEducationRow(
+                        .map((e) => buildLanguageRow(
                               theme,
                               e.name ?? StringUtils.noData(context),
                               e.mark,
@@ -338,28 +340,87 @@ class _UserInformationPageState extends State<UserInformationPage> {
                 document: gql(InfoQL.myCertificate),
               ),
               builder: (result, {fetchMore, refetch}) {
-                print(result.data);
-                return CustomUserDataTable(
-                  children: [
-                    // buildActivityRow(theme),
-                    // buildActivityRow(theme),
-                    // buildActivityRow(theme),
-                    // buildActivityRow(theme),
-                  ],
-                  textId: "profession",
+                if (result.data?['myProfessionalCertifies'] != null) {
+                  List<MyCertificateModel> professionList =
+                      (result.data?['myProfessionalCertifies'] as List)
+                          .map((e) => MyCertificateModel.fromMap(e))
+                          .toList();
+                  return CustomUserDataTable(
+                    children: professionList
+                        .map((e) => buildProfessionRow(
+                              theme,
+                              e.name ?? StringUtils.noData(context),
+                              e.certifiedDate,
+                              e.certificationEndDate,
+                            ))
+                        .toList(),
+                    textId: "profession",
+                    divider: <int, TableColumnWidth>{
+                      0: FixedColumnWidth(size.width * .3),
+                      1: const FlexColumnWidth(),
+                      2: const FlexColumnWidth(),
+                    },
+                  );
+                }
+
+                return SizedBox(
+                  height: size.height * .2,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
                 );
               },
             ),
-            // 15.height,
-            // CustomUserDataTable(
-            //   children: [
-            //     buildActivityRow(theme),
-            //     buildActivityRow(theme),
-            //     buildActivityRow(theme),
-            //     buildActivityRow(theme),
-            //   ],
-            //   textId: "experiance",
-            // ),
+            15.height,
+            Query(
+              options: QueryOptions(document: gql(InfoQL.myWorkPlaces)),
+              builder: (result, {fetchMore, refetch}) {
+                if (result.data?['myWorkPractices'] != null) {
+                  List<WorkPlacesModel> workplaceList =
+                      (result.data?['myWorkPractices'] as List)
+                          .map((e) => WorkPlacesModel.fromMap(e))
+                          .toList();
+                  return CustomUserDataTable(
+                    children: workplaceList
+                        .map((e) => buildExpRow(
+                              theme,
+                              e.company,
+                              e.doneWork ?? StringUtils.noData(context),
+                              e.joinDate,
+                              e.position ?? StringUtils.noData(context),
+                              e.resignationDate,
+                              e.resignationReason ??
+                                  StringUtils.noData(context),
+                              e.salary.toString(),
+                            ))
+                        .toList(),
+                    textId: "experience",
+                    //TODO make it fit inside the screen
+                    divider: <int, TableColumnWidth>{
+                      0: const FlexColumnWidth(),
+                      1: const FlexColumnWidth(),
+                      2: const FlexColumnWidth(),
+                      3: const FlexColumnWidth(),
+                      4: const FlexColumnWidth(),
+                      5: const FlexColumnWidth(),
+                      6: const FlexColumnWidth(),
+                    },
+                  );
+                }
+                return SizedBox(
+                  height: size.height * .2,
+                  child: Center(
+                    child: Image.asset(
+                      SKImages.loadingGIF,
+                      width: 100,
+                    ),
+                  ),
+                );
+              },
+            ),
             15.height,
           ],
         ).paddingSymmetric(horizontal: size.width * .05),
@@ -559,6 +620,70 @@ class _UserInformationPageState extends State<UserInformationPage> {
         TableCell(
           verticalAlignment: TableCellVerticalAlignment.middle,
           child: Text(
+            StringUtils.translate(context, thirdCell),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            StringUtils.translate(context, forthCell),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            fifthCell.toLowerCase(),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+      ],
+    );
+  }
+
+  TableRow buildLanguageRow(
+    ThemeData theme,
+    String firstCell,
+    String secondCell,
+    String thirdCell,
+    String forthCell,
+    String fifthCell,
+  ) {
+    return TableRow(
+      children: <Widget>[
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            firstCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            secondCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
             StringUtils.translate(context, "skill_${thirdCell.toLowerCase()}"),
             textAlign: TextAlign.center,
             style: theme.textTheme.titleSmall!.copyWith(
@@ -580,6 +705,134 @@ class _UserInformationPageState extends State<UserInformationPage> {
           verticalAlignment: TableCellVerticalAlignment.middle,
           child: Text(
             StringUtils.translate(context, "skill_${fifthCell.toLowerCase()}"),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+      ],
+    );
+  }
+
+  TableRow buildProfessionRow(
+    ThemeData theme,
+    String firstCell,
+    String secondCell,
+    String thirdCell,
+  ) {
+    return TableRow(
+      children: <Widget>[
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            firstCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            secondCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            thirdCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+      ],
+    );
+  }
+
+  TableRow buildExpRow(
+    ThemeData theme,
+    String firstCell,
+    String secondCell,
+    String thirdCell,
+    String forthCell,
+    String fifthCell,
+    String sixthCell,
+    String seventhCell,
+  ) {
+    return TableRow(
+      children: <Widget>[
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            firstCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            secondCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            StringUtils.translate(context, thirdCell),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            StringUtils.translate(context, forthCell),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            fifthCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            sixthCell,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleSmall!.copyWith(
+              fontWeight: FontWeight.w400,
+            ),
+          ).paddingAll(5),
+        ),
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text(
+            seventhCell,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleSmall!.copyWith(
               fontWeight: FontWeight.w400,
