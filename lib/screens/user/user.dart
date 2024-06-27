@@ -1,5 +1,8 @@
+import 'dart:ui';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_expandable_table/flutter_expandable_table.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:kgb/api/info_ql.dart';
 import 'package:kgb/constant/config.dart';
@@ -15,6 +18,7 @@ import 'package:kgb/model/work_places_model.dart';
 import 'package:kgb/provider/auth_provider.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:obscure_widget/obscure_widget.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
 import './widgets/table.dart';
@@ -168,6 +172,31 @@ class _UserInformationPageState extends State<UserInformationPage> {
                 );
               },
             ),
+            // 15.height,
+            // Container(
+            //   height: size.height * .5,
+            //   child: ExpandableTable(
+
+            //     headerHeight: 50,
+            //     firstHeaderCell: ExpandableTableCell(
+            //       child: Text('Simple\nTable'),
+            //     ),
+            //     rows: [
+            //       ExpandableTableRow(
+            //         firstCell: ExpandableTableCell(child: Text("huh")),
+            //         cells: [
+            //           ExpandableTableCell(child: Text("eh")),
+            //         ],
+            //       ),
+            //     ],
+            //     headers: [
+            //       ExpandableTableHeader(
+            //         width: 50,
+            //         cell: ExpandableTableCell(child: Text("whut")),
+            //       )
+            //     ],
+            //   ),
+            // ),
             15.height,
             Query(
               options: QueryOptions(document: gql(InfoQL.myComputerSkill)),
@@ -422,6 +451,7 @@ class _UserInformationPageState extends State<UserInformationPage> {
               },
             ),
             15.height,
+            Container(height: size.height * .5, child: _buildExpandableTable()),
           ],
         ).paddingSymmetric(horizontal: size.width * .05),
       ),
@@ -578,10 +608,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
         ),
         TableCell(
           verticalAlignment: TableCellVerticalAlignment.middle,
-          child: Text(
-            rowData,
-            textAlign: TextAlign.center,
-          ).paddingAll(5),
+          child: ObscureWidget(
+            child: Text(
+              rowData,
+              textAlign: TextAlign.center,
+            ).paddingAll(5),
+          ),
         ),
       ],
     );
@@ -878,5 +910,148 @@ class _UserInformationPageState extends State<UserInformationPage> {
     List<String> return2 = [temp4, ...temp2];
 
     return '${return1.join("/")} - ${return2.join("/")}';
+  }
+
+  static const int columnsCount = 20;
+  static const int subColumnsCount = 2;
+  static const int rowsCount = 6;
+  static const int subRowsCount = 3;
+  static const int totalColumns = columnsCount + subColumnsCount;
+
+  List<ExpandableTableRow> _generateRows(int quantity, {int depth = 0}) {
+    bool generateLegendRow = (depth == 0 || depth == 2);
+    return List.generate(
+      quantity,
+      (rowIndex) => ExpandableTableRow(
+        firstCell: _buildFirstRowCell(),
+        children: ((rowIndex == 3 || rowIndex == 2) && depth < 3)
+            ? _generateRows(subRowsCount, depth: depth + 1)
+            : null,
+        cells: !(generateLegendRow && (rowIndex == 3 || rowIndex == 2))
+            ? List<ExpandableTableCell>.generate(
+                totalColumns,
+                (columnIndex) => _buildCell('Cell $rowIndex:$columnIndex'),
+              )
+            : null,
+        legend: generateLegendRow && (rowIndex == 3 || rowIndex == 2)
+            ? const DefaultCellCard(
+                child: Align(
+                  alignment: FractionalOffset.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 24.0),
+                    child: Text(
+                      'This is row legend',
+                    ),
+                  ),
+                ),
+              )
+            : null,
+      ),
+    );
+  }
+
+  _buildCell(String content, {CellBuilder? builder}) {
+    return ExpandableTableCell(
+      child: builder != null
+          ? null
+          : DefaultCellCard(
+              child: Center(
+                child: Text(
+                  content,
+                ),
+              ),
+            ),
+      builder: builder,
+    );
+  }
+
+  ExpandableTable _buildExpandableTable() {
+    //Creation header
+    List<ExpandableTableHeader> subHeader = List.generate(
+      subColumnsCount,
+      (index) => ExpandableTableHeader(
+        cell: _buildCell('Sub Column $index'),
+      ),
+    );
+
+    //Creation header
+    List<ExpandableTableHeader> headers = List.generate(
+      columnsCount,
+      (index) => ExpandableTableHeader(
+          cell: _buildCell(
+              '${index == 1 ? 'Expandable\nColumn' : 'Column'} $index'),
+          children: index == 1 ? subHeader : null),
+    );
+
+    return ExpandableTable(
+      firstHeaderCell: _buildCell('Expandable\nTable'),
+      rows: _generateRows(rowsCount),
+      headers: headers,
+      defaultsRowHeight: 60,
+      defaultsColumnWidth: 150,
+      firstColumnWidth: 250,
+      scrollShadowColor: Colors.blue,
+    );
+  }
+
+  ExpandableTableCell _buildFirstRowCell() {
+    return ExpandableTableCell(
+      builder: (context, details) => DefaultCellCard(
+        child: Padding(
+          padding: const EdgeInsets.only(left: 16.0),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 24 * details.row!.address.length.toDouble(),
+                child: details.row?.children != null
+                    ? Align(
+                        alignment: Alignment.centerRight,
+                        child: AnimatedRotation(
+                          duration: const Duration(milliseconds: 500),
+                          turns:
+                              details.row?.childrenExpanded == true ? 0.25 : 0,
+                          child: const Icon(
+                            Icons.keyboard_arrow_right,
+                            color: Colors.white,
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+              Text(
+                '${details.row!.address.length > 1 ? details.row!.address.skip(1).map((e) => 'Sub ').join() : ''}Row ${details.row!.address.last}',
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AppCustomScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+      };
+}
+
+class DefaultCellCard extends StatelessWidget {
+  final Widget child;
+
+  const DefaultCellCard({
+    Key? key,
+    required this.child,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.amber,
+      margin: const EdgeInsets.all(1),
+      child: child,
+    );
   }
 }

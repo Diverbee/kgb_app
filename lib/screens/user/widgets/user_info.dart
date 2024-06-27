@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kgb/constant/config.dart';
+import 'package:kgb/utils/form_input_model.dart';
 import 'package:nb_utils/nb_utils.dart';
 
 class UserDataBox extends StatelessWidget {
@@ -96,7 +97,40 @@ class UserDataBox extends StatelessWidget {
             alignment: Alignment.topCenter,
             child: IconButton(
               //TODO user edit data
-              onPressed: () {},
+              onPressed: () async {
+                var edited = await Navigator.pushNamed(
+                  context,
+                  AppRoutes.formPage,
+                  arguments: <FormInputModel>[
+                    FormInputModel(
+                      label: 'first_name',
+                      hint: 'first_name_hint',
+                      dataName: 'fistName',
+                    ),
+                    FormInputModel(
+                        label: 'last_name',
+                        dataName: 'lastName',
+                        hint: 'last_name_hint'),
+                    FormInputModel(
+                      label: 'profession',
+                      dataName: 'profession',
+                      hint: 'profession_hint',
+                    ),
+                    FormInputModel(
+                      label: 'sex',
+                      dataName: 'sex',
+                      hint: 'sex_hint',
+                    ),
+                    FormInputModel(
+                      label: 'profile_pic',
+                      dataName: 'profilePic',
+                      hint: 'profile_pic_hint',
+                      image: true,
+                    ),
+                  ],
+                );
+                print(edited);
+              },
               color: theme.colorScheme.onSecondary,
               iconSize: 20,
               icon: Icon(Icons.edit),

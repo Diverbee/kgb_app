@@ -22,9 +22,9 @@ class LoginPageWidget extends StatefulWidget {
 
 class _LoginPageWidgetState extends State<LoginPageWidget> {
   final TextEditingController userTextController =
-      TextEditingController(text: "gm@gmail.com");
+      TextEditingController(text: "admin@test.com");
   final TextEditingController passwordTextController =
-      TextEditingController(text: "pass");
+      TextEditingController(text: "password");
   final formKey = GlobalKey<FormState>();
 
   @override

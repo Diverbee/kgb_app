@@ -31,7 +31,7 @@ class _CustomUserDataTableState extends State<CustomUserDataTable> {
       child: Column(
         children: [
           SizedBox(
-            width: double.infinity,
+            width: size.width,
             child: Text(
               StringUtils.translate(context, widget.textId),
               textAlign: TextAlign.center,

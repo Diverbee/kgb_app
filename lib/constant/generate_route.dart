@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:kgb/constant/config.dart';
+import 'package:kgb/utils/form_input_model.dart';
+import 'package:kgb/utils/form_page.dart';
 import '../screens/export.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
-    // final args = settings.arguments;
+    final args = settings.arguments;
     switch (settings.name) {
       case AppRoutes.home:
         return CustomPageRoute(
@@ -17,11 +19,16 @@ class RouteGenerator {
           settings: settings,
         );
 
-      // case AppRoutes.signIn:
-      //   return CustomPageRoute(
-      //     child: const SignIn(),
-      //     settings: settings,
-      //   );
+      case AppRoutes.formPage:
+        if (args is List<FormInputModel>) {
+          return CustomPageRoute(
+            child: FormPage(
+              fields: args,
+            ),
+            settings: settings,
+          );
+        }
+        return _errorRoute(settings.name, settings);
 
       // case AppRoutes.signUp:
       //   return CustomPageRoute(

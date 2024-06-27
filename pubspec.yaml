@@ -47,6 +47,8 @@ dependencies:
   percent_indicator: ^4.0.1
   graphql_flutter: ^5.1.2
   flutter_svg_icons: ^0.0.1+4
+  obscure_widget: ^0.0.4
+  flutter_expandable_table: ^2.0.1
 
 
 dev_dependencies:

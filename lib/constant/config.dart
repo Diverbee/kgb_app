@@ -10,6 +10,7 @@ class ConnectionConfig {
 mixin AppRoutes {
   static const home = "/";
   static const login = "/login";
+  static const formPage = "/form_page";
 }
 
 mixin ValidatorRegex {
