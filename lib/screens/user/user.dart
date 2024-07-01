@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_expandable_table/flutter_expandable_table.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:kgb/api/info_ql.dart';
+import 'package:kgb/api/mutate_info.dart';
 import 'package:kgb/constant/config.dart';
 import 'package:kgb/model/activity_info_model.dart';
 import 'package:kgb/model/computer_skill_info_model.dart';
@@ -16,6 +17,7 @@ import 'package:kgb/model/my_certificate_model.dart';
 import 'package:kgb/model/user_model.dart';
 import 'package:kgb/model/work_places_model.dart';
 import 'package:kgb/provider/auth_provider.dart';
+import 'package:kgb/utils/form_input_model.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:obscure_widget/obscure_widget.dart';
@@ -76,6 +78,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
                   EssentailInfoModel user =
                       EssentailInfoModel.fromMap(result.data!['myInformation']);
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [],
+                      mutation: '',
+                    ),
+                    //!
                     children: [
                       buildRow(theme, "rd",
                           user.registerNumber ?? StringUtils.noData(context),
@@ -149,6 +157,28 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .map((e) => ActivityRewardModel.fromMap(e))
                           .toList();
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [
+                        FormInputModel(
+                          label: "name",
+                          hint: "name_hint",
+                          dataName: "name",
+                        ),
+                        FormInputModel(
+                          label: "description",
+                          hint: "description_hint",
+                          dataName: "description",
+                        ),
+                        FormInputModel(
+                          label: "time",
+                          hint: "time_hint",
+                          dataName: "time",
+                        ),
+                      ],
+                      mutation: InfoMutationCreateQL.createActivityReward,
+                    ),
+                    //!
                     children: activity
                         .map(
                           (e) => buildActivityRow(
@@ -207,6 +237,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .map((e) => ComputerSkillInfoModel.fromMap(e))
                           .toList();
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [],
+                      mutation: '',
+                    ),
+                    //!
                     children: computerSkill
                         .map((e) => buildComputerRow(
                               theme,
@@ -247,6 +283,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .map((e) => CourseEnrollmentModel.fromMap(e))
                           .toList();
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [],
+                      mutation: '',
+                    ),
+                    //!
                     children: enrollment
                         .map(
                           (e) => buildCourseEnrollRow(
@@ -291,6 +333,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .map((e) => EducationModel.fromMap(e))
                           .toList();
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [],
+                      mutation: '',
+                    ),
+                    //!
                     children: education
                         .map((e) => buildEducationRow(
                             theme,
@@ -332,6 +380,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .map((e) => LanguageSklillModel.fromMap(e))
                           .toList();
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [],
+                      mutation: '',
+                    ),
+                    //!
                     children: educationList
                         .map((e) => buildLanguageRow(
                               theme,
@@ -375,6 +429,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .map((e) => MyCertificateModel.fromMap(e))
                           .toList();
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [],
+                      mutation: '',
+                    ),
+                    //!
                     children: professionList
                         .map((e) => buildProfessionRow(
                               theme,
@@ -413,6 +473,12 @@ class _UserInformationPageState extends State<UserInformationPage> {
                           .map((e) => WorkPlacesModel.fromMap(e))
                           .toList();
                   return CustomUserDataTable(
+                    //TODO editData
+                    editData: EditDataModel(
+                      fields: [],
+                      mutation: '',
+                    ),
+                    //!
                     children: workplaceList
                         .map((e) => buildExpRow(
                               theme,
@@ -428,14 +494,14 @@ class _UserInformationPageState extends State<UserInformationPage> {
                         .toList(),
                     textId: "experience",
                     //TODO make it fit inside the screen
-                    divider: <int, TableColumnWidth>{
-                      0: const FlexColumnWidth(),
-                      1: const FlexColumnWidth(),
-                      2: const FlexColumnWidth(),
-                      3: const FlexColumnWidth(),
-                      4: const FlexColumnWidth(),
-                      5: const FlexColumnWidth(),
-                      6: const FlexColumnWidth(),
+                    divider: const <int, TableColumnWidth>{
+                      0: FlexColumnWidth(),
+                      1: FlexColumnWidth(),
+                      2: FlexColumnWidth(),
+                      3: FlexColumnWidth(),
+                      4: FlexColumnWidth(),
+                      5: FlexColumnWidth(),
+                      6: FlexColumnWidth(),
                     },
                   );
                 }
@@ -450,8 +516,9 @@ class _UserInformationPageState extends State<UserInformationPage> {
                 );
               },
             ),
-            15.height,
-            Container(height: size.height * .5, child: _buildExpandableTable()),
+            15.height
+            //TODO make this table more flexable
+            // Container(height: size.height * .5, child: _buildExpandableTable()),
           ],
         ).paddingSymmetric(horizontal: size.width * .05),
       ),
@@ -1042,9 +1109,9 @@ class DefaultCellCard extends StatelessWidget {
   final Widget child;
 
   const DefaultCellCard({
-    Key? key,
+    super.key,
     required this.child,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

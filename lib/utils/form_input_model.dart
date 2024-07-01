@@ -8,6 +8,7 @@ class FormInputModel {
   final bool image;
   final Function()? callback;
   final String? Function(String?)? validationCallback;
+  final IconData icon;
 
   FormInputModel({
     required this.label,
@@ -17,5 +18,6 @@ class FormInputModel {
     this.image = false,
     this.callback,
     this.validationCallback,
+    this.icon = Icons.add,
   });
 }

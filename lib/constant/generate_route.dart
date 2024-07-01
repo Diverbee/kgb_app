@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:kgb/constant/config.dart';
-import 'package:kgb/utils/form_input_model.dart';
 import 'package:kgb/utils/form_page.dart';
 import '../screens/export.dart';
 
@@ -20,10 +19,11 @@ class RouteGenerator {
         );
 
       case AppRoutes.formPage:
-        if (args is List<FormInputModel>) {
+        if (args is Map) {
           return CustomPageRoute(
             child: FormPage(
-              fields: args,
+              fields: args['fields'],
+              mutation: args['mutation'],
             ),
             settings: settings,
           );
@@ -131,10 +131,9 @@ class BottomPageRouter extends PageRouteBuilder {
 
   BottomPageRouter({
     required this.child,
-    RouteSettings? settings,
+    super.settings,
   }) : super(
           pageBuilder: (context, animation, secondaryAnimation) => child,
-          settings: settings,
         );
 
   @override
@@ -165,10 +164,9 @@ class CustomPageRoute extends PageRouteBuilder {
 
   CustomPageRoute({
     required this.child,
-    RouteSettings? settings,
+    super.settings,
   }) : super(
           pageBuilder: (context, animation, secondaryAnimation) => child,
-          settings: settings,
         );
 
   @override

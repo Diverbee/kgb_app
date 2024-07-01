@@ -101,33 +101,37 @@ class UserDataBox extends StatelessWidget {
                 var edited = await Navigator.pushNamed(
                   context,
                   AppRoutes.formPage,
-                  arguments: <FormInputModel>[
-                    FormInputModel(
-                      label: 'first_name',
-                      hint: 'first_name_hint',
-                      dataName: 'fistName',
-                    ),
-                    FormInputModel(
-                        label: 'last_name',
-                        dataName: 'lastName',
-                        hint: 'last_name_hint'),
-                    FormInputModel(
-                      label: 'profession',
-                      dataName: 'profession',
-                      hint: 'profession_hint',
-                    ),
-                    FormInputModel(
-                      label: 'sex',
-                      dataName: 'sex',
-                      hint: 'sex_hint',
-                    ),
-                    FormInputModel(
-                      label: 'profile_pic',
-                      dataName: 'profilePic',
-                      hint: 'profile_pic_hint',
-                      image: true,
-                    ),
-                  ],
+                  arguments: {
+                    "fields": <FormInputModel>[
+                      FormInputModel(
+                        label: 'first_name',
+                        hint: 'first_name_hint',
+                        dataName: 'fistName',
+                      ),
+                      FormInputModel(
+                          label: 'last_name',
+                          dataName: 'lastName',
+                          hint: 'last_name_hint'),
+                      FormInputModel(
+                        label: 'profession',
+                        dataName: 'profession',
+                        hint: 'profession_hint',
+                      ),
+                      FormInputModel(
+                        label: 'sex',
+                        dataName: 'sex',
+                        hint: 'sex_hint',
+                      ),
+                      FormInputModel(
+                        label: 'profile_pic',
+                        dataName: 'profilePic',
+                        hint: 'profile_pic_hint',
+                        image: true,
+                      ),
+                    ],
+                    //TODO dont click this button until the mutation added
+                    // "mutation":
+                  },
                 );
                 print(edited);
               },

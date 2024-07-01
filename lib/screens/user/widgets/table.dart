@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kgb/constant/config.dart';
+import 'package:kgb/utils/form_input_model.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
 
@@ -7,11 +9,13 @@ class CustomUserDataTable extends StatefulWidget {
     super.key,
     required this.children,
     required this.textId,
+    required this.editData,
     this.divider,
   });
   final List<TableRow> children;
   final String textId;
   final Map<int, TableColumnWidth>? divider;
+  final EditDataModel editData;
 
   @override
   State<CustomUserDataTable> createState() => _CustomUserDataTableState();
@@ -30,6 +34,21 @@ class _CustomUserDataTableState extends State<CustomUserDataTable> {
       ),
       child: Column(
         children: [
+          SizedBox(
+            // height: 0,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                IconButton(
+                  onPressed: () => solveCreate(context),
+                  color: theme.colorScheme.onSecondary,
+                  iconSize: 18,
+                  icon: const Icon(Icons.edit),
+                ),
+              ],
+            ),
+          ),
           SizedBox(
             width: size.width,
             child: Text(
@@ -71,4 +90,27 @@ class _CustomUserDataTableState extends State<CustomUserDataTable> {
       ),
     );
   }
+
+  void solveCreate(BuildContext context) async {
+    await Navigator.pushNamed(
+      context,
+      AppRoutes.formPage,
+      arguments: {
+        "fields": widget.editData.fields,
+        "mutation": widget.editData.mutation,
+      },
+    );
+    setState(() {});
+  }
+}
+
+class EditDataModel {
+  final String mutation;
+  final List<FormInputModel> fields;
+  final bool edit;
+  EditDataModel({
+    required this.fields,
+    required this.mutation,
+    this.edit = false,
+  });
 }

@@ -10,7 +10,6 @@ import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import './widgets/search_input.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class AppFrameHome extends StatefulWidget {
   const AppFrameHome({super.key});
