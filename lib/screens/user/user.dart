@@ -20,7 +20,6 @@ import 'package:kgb/provider/auth_provider.dart';
 import 'package:kgb/utils/form_input_model.dart';
 import 'package:kgb/utils/text_translate_util.dart';
 import 'package:nb_utils/nb_utils.dart';
-import 'package:obscure_widget/obscure_widget.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
 import './widgets/table.dart';
@@ -675,7 +674,7 @@ class _UserInformationPageState extends State<UserInformationPage> {
         ),
         TableCell(
           verticalAlignment: TableCellVerticalAlignment.middle,
-          child: ObscureWidget(
+          child: SizedBox(
             child: Text(
               rowData,
               textAlign: TextAlign.center,

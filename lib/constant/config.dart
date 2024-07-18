@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ConnectionConfig {
-  static const String baseUrl = "http://192.168.0.117";
+  static const String baseUrl = "http://103.50.205.111";
   static const String port = "8000";
   static const String mediaUrl = "$baseUrl:$port/media/";
   static const String api = "$baseUrl:$port/graphql/";
